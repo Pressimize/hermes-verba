@@ -1,0 +1,193 @@
+{
+ "models": [
+  {
+   "family": "faster-whisper",
+   "variant": "tiny",
+   "slot": "faster-whisper",
+   "languages": [
+    "de",
+    "en"
+   ],
+   "license": "MIT",
+   "license_url": "https://huggingface.co/Systran/faster-whisper-tiny",
+   "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+   "base": "https://huggingface.co/Systran/faster-whisper-tiny/resolve/d90ca5fe260221311c53c58e660288d3deb8d356/",
+   "required": [
+    "model.bin",
+    "config.json",
+    "vocabulary.txt",
+    "tokenizer.json"
+   ],
+   "files": [
+    {
+     "path": "model.bin",
+     "size": 75538270,
+     "sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1"
+    },
+    {
+     "path": "config.json",
+     "size": 2249,
+     "git": "3baa18e2b321a2f489614607852a729fcd516480"
+    },
+    {
+     "path": "vocabulary.txt",
+     "size": 459861,
+     "git": "c9074644d9d1205686f16d411564729461324b75"
+    },
+    {
+     "path": "tokenizer.json",
+     "size": 2203239,
+     "git": "7818adb6de9fa3064d3ff81226fdd675be1f6344"
+    }
+   ]
+  },
+  {
+   "family": "faster-whisper",
+   "variant": "base",
+   "slot": "faster-whisper",
+   "languages": [
+    "de",
+    "en"
+   ],
+   "license": "MIT",
+   "license_url": "https://huggingface.co/Systran/faster-whisper-base",
+   "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+   "base": "https://huggingface.co/Systran/faster-whisper-base/resolve/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/",
+   "required": [
+    "model.bin",
+    "config.json",
+    "vocabulary.txt",
+    "tokenizer.json"
+   ],
+   "files": [
+    {
+     "path": "model.bin",
+     "size": 145217532,
+     "sha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9"
+    },
+    {
+     "path": "config.json",
+     "size": 2309,
+     "git": "867cf1a0fece1394e01d55e287ba2f09a577c046"
+    },
+    {
+     "path": "vocabulary.txt",
+     "size": 459861,
+     "git": "c9074644d9d1205686f16d411564729461324b75"
+    },
+    {
+     "path": "tokenizer.json",
+     "size": 2203239,
+     "git": "7818adb6de9fa3064d3ff81226fdd675be1f6344"
+    }
+   ]
+  },
+  {
+   "family": "faster-whisper",
+   "variant": "small",
+   "slot": "faster-whisper",
+   "languages": [
+    "de",
+    "en"
+   ],
+   "license": "MIT",
+   "license_url": "https://huggingface.co/Systran/faster-whisper-small",
+   "revision": "536b0662742c02347bc0e980a01041f333bce120",
+   "base": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/",
+   "required": [
+    "model.bin",
+    "config.json",
+    "vocabulary.txt",
+    "tokenizer.json"
+   ],
+   "files": [
+    {
+     "path": "model.bin",
+     "size": 483546902,
+     "sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671"
+    },
+    {
+     "path": "config.json",
+     "size": 2370,
+     "git": "e5047537059bd8f182d9ca64c470201585015187"
+    },
+    {
+     "path": "vocabulary.txt",
+     "size": 459861,
+     "git": "c9074644d9d1205686f16d411564729461324b75"
+    },
+    {
+     "path": "tokenizer.json",
+     "size": 2203239,
+     "git": "7818adb6de9fa3064d3ff81226fdd675be1f6344"
+    }
+   ]
+  },
+  {
+   "family": "parakeet",
+   "variant": "tdt-0.6b-v3-int8",
+   "slot": "parakeet",
+   "languages": [
+    "de",
+    "en"
+   ],
+   "license": "CC-BY-4.0",
+   "license_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+   "note": "NVIDIA Parakeet TDT 0.6B v3, int8 ONNX conversion by the sherpa-onnx project; attribution required.",
+   "revision": "1b9656b62082e659d631466eedad15e7fa75b2e0",
+   "base": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/1b9656b62082e659d631466eedad15e7fa75b2e0/",
+   "required": [
+    "encoder.int8.onnx",
+    "decoder.int8.onnx",
+    "joiner.int8.onnx",
+    "tokens.txt"
+   ],
+   "files": [
+    {
+     "path": "encoder.int8.onnx",
+     "size": 653312901,
+     "sha256": "75746d7d8c3c386eb12e4a853f97bc821c577f2635aba078777ed3466c5dfd2f"
+    },
+    {
+     "path": "decoder.int8.onnx",
+     "size": 11845274,
+     "sha256": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5"
+    },
+    {
+     "path": "joiner.int8.onnx",
+     "size": 6355277,
+     "sha256": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98"
+    },
+    {
+     "path": "tokens.txt",
+     "size": 93939,
+     "git": "fc43e1c723e262df60b70e1919614417162d1fe2"
+    }
+   ]
+  },
+  {
+   "family": "cohere-transcribe",
+   "variant": "2.0-nano-q8",
+   "slot": "cohere-transcribe",
+   "languages": [
+    "de",
+    "en"
+   ],
+   "license": "Apache-2.0",
+   "license_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+   "note": "Cohere Transcribe 2 Nano (Cohere and Cohere Labs), Q8_0 GGUF conversion by handy-computer for transcribe.cpp.",
+   "revision": "e964315c3683c5c767418452ccce0819f455ac11",
+   "base": "https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf/resolve/e964315c3683c5c767418452ccce0819f455ac11/",
+   "required": [
+    "cohere-transcribe-2.0-nano-Q8_0.gguf"
+   ],
+   "files": [
+    {
+     "path": "cohere-transcribe-2.0-nano-Q8_0.gguf",
+     "size": 527797280,
+     "sha256": "2afb16bce03e75f2c25aefc3dbc0eaba8734a98a6ddb3bba50147d6b6fcbcd89"
+    }
+   ]
+  }
+ ]
+}

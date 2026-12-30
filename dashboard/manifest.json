@@ -1,0 +1,11 @@
+{
+  "name": "verba",
+  "label": "Verba",
+  "description": "Spracherkennung: Stufenkette, lokale Modelle, Schlüssel und Tests",
+  "icon": "Puzzle",
+  "version": "0.5.0",
+  "tab": { "path": "/verba", "position": "after:skills" },
+  "entry": "dist/index.js",
+  "css": "dist/style.css",
+  "api": "plugin_api.py"
+}

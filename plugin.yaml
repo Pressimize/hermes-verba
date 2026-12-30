@@ -1,0 +1,14 @@
+name: verba
+version: 0.8.0
+description: "Offline-first German/English speech recognition chains"
+# Installed by `hermes plugins enable` into Hermes's managed environment.
+python_dependencies:
+  - "faster-whisper>=1.2.1,<2; (platform_machine != 'ARM64' or sys_platform != 'win32') and (platform_machine != 'x86_64' or platform_system != 'Darwin')"
+  # faster-whisper 1.2.1 passes `metadata_errors` to av.open(), which PyAV 19 removed
+  # (SYSTRAN/faster-whisper#1495). Drop the bound once a fixed faster-whisper is released.
+  - "av>=11,<19; (platform_machine != 'ARM64' or sys_platform != 'win32') and (platform_machine != 'x86_64' or platform_system != 'Darwin')"
+  - "sherpa-onnx>=1.13.8,<2"
+  - "sherpa-onnx-core>=1.13.8,<2"
+  - "numpy"
+  # Cohere Transcribe. Pinned to the tested release; only where it ships a prebuilt library.
+  - "transcribe-cpp==0.6.0; (sys_platform == 'win32' and platform_machine == 'AMD64') or (sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64')) or (sys_platform == 'darwin' and (platform_machine == 'arm64' or platform_machine == 'x86_64'))"
