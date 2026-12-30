@@ -15,13 +15,32 @@ Needs [Hermes Agent](https://github.com/NousResearch/hermes-agent) and `ffmpeg` 
 uses Cohere Transcribe on the CPU (Windows x86-64, Linux x86-64/arm64 with glibc, macOS). `$HERMES_HOME` is the
 home of the profile; each profile has its own copy and settings.
 
+Compatibility checks used Hermes Agent revision `941d3d1c88`. This plugin uses internal
+Hermes APIs. Test new Hermes versions in a separate profile before upgrading.
+Set `HERMES_HOME` to the existing profile directory first. Run the following in a
+POSIX shell script. Review the model license before running the acceptance step.
+
 ```sh
-# in this folder; the target folder must not exist yet and must be called "verba"
-mkdir -p "$HERMES_HOME/plugins" && cp -R . "$HERMES_HOME/plugins/verba"
-hermes -p <profile> plugins enable verba
-hermes -p <profile> verba download cohere-transcribe/2.0-nano-q8                    # shows the license
-hermes -p <profile> verba download cohere-transcribe/2.0-nano-q8 --accept-license
-hermes -p <profile> verba activate cohere-transcribe/2.0-nano-q8                    # offline test, then switch
+# Run from a clean source checkout. Use the existing profile directory.
+set -eu
+: "${HERMES_HOME:?Set HERMES_HOME to the absolute path of your Hermes profile}"
+case "$HERMES_HOME" in /*) ;; *) echo "Use an absolute profile path" >&2; exit 1 ;; esac
+test -f "$HERMES_HOME/config.yaml"
+export HERMES_HOME
+dest="$HERMES_HOME/plugins/verba"
+mkdir -p "$HERMES_HOME/plugins"
+mkdir "$dest"  # refuse to overwrite an existing plugin
+cp ./*.py catalog.json plugin.yaml LICENSE NOTICE.md "$dest/"
+cp -R dashboard desktop "$dest/"
+hermes plugins enable verba
+hermes verba download cohere-transcribe/2.0-nano-q8                    # shows the license
+```
+
+After reviewing the license, run these commands only if you accept it. Use the same exported `HERMES_HOME`.
+
+```sh
+hermes verba download cohere-transcribe/2.0-nano-q8 --accept-license
+hermes verba activate cohere-transcribe/2.0-nano-q8                    # offline test, then switch
 ```
 
 Then in the profile's `config.yaml` (merge with what is there), and restart a running gateway:
@@ -122,13 +141,13 @@ x86-64, Linux x86-64/arm64 (glibc 2.27 or newer; on musl such as Alpine it would
 untested) and macOS; elsewhere (e.g. Windows on ARM) the stage reports a missing package. `list` names what is missing.
 
 ```sh
-hermes -p <profile> verba list
-hermes -p <profile> verba download faster-whisper/small                    # shows the license
-hermes -p <profile> verba download faster-whisper/small --accept-license
-hermes -p <profile> verba activate faster-whisper/small                    # offline test, then switch
-hermes -p <profile> verba rollback faster-whisper                          # previous model, tested again
-hermes -p <profile> verba verify faster-whisper/small
-hermes -p <profile> verba bench faster-whisper/small --language de --input a.wav --reference "..."
+hermes -p "${PROFILE:?Set PROFILE to the profile name}" verba list
+hermes -p "${PROFILE:?Set PROFILE to the profile name}" verba download faster-whisper/small                    # shows the license
+hermes -p "${PROFILE:?Set PROFILE to the profile name}" verba download faster-whisper/small --accept-license
+hermes -p "${PROFILE:?Set PROFILE to the profile name}" verba activate faster-whisper/small                    # offline test, then switch
+hermes -p "${PROFILE:?Set PROFILE to the profile name}" verba rollback faster-whisper                          # previous model, tested again
+hermes -p "${PROFILE:?Set PROFILE to the profile name}" verba verify faster-whisper/small
+hermes -p "${PROFILE:?Set PROFILE to the profile name}" verba bench faster-whisper/small --language de --input a.wav --reference "..."
 ```
 
 | Model | Download | License |
